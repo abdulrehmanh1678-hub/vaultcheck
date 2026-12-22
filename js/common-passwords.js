@@ -1,0 +1,71 @@
+// A small, ranked list of the most commonly used passwords, compiled from
+// publicly reported "most common password" lists. Order matters: a lower
+// index means the password is guessed earlier by an attacker.
+//
+// The full breach check (Have I Been Pwned) covers hundreds of millions of
+// passwords; this list only powers the instant, fully offline pattern check.
+export const COMMON_PASSWORDS = Object.freeze([
+  "123456", "password", "123456789", "12345678", "12345", "qwerty",
+  "123123", "111111", "1234567", "1234567890", "000000", "abc123",
+  "password1", "iloveyou", "1q2w3e4r", "qwerty123", "123321", "654321",
+  "666666", "121212", "dragon", "monkey", "letmein", "football",
+  "baseball", "sunshine", "princess", "admin", "welcome", "master",
+  "shadow", "ashley", "michael", "superman", "qwertyuiop", "1qaz2wsx",
+  "123qwe", "zxcvbnm", "trustno1", "jordan", "jennifer", "hunter",
+  "buster", "soccer", "harley", "batman", "andrew", "tigger",
+  "charlie", "robert", "thomas", "hockey", "ranger", "daniel",
+  "starwars", "klaster", "112233", "george", "computer", "michelle",
+  "jessica", "pepper", "1111", "zxcvbn", "555555", "11111111",
+  "131313", "freedom", "777777", "pass", "maggie", "159753",
+  "aaaaaa", "ginger", "joshua", "cheese", "amanda", "summer",
+  "love", "ashley1", "nicole", "chelsea", "biteme", "matthew",
+  "access", "yankees", "987654321", "dallas", "austin", "thunder",
+  "taylor", "matrix", "william", "corvette", "hello", "martin",
+  "heather", "secret", "merlin", "diamond", "1234qwer",
+  "gfhjkm", "hammer", "silver", "222222", "88888888", "anthony",
+  "justin", "test", "bailey", "q1w2e3r4t5", "patrick", "internet",
+  "scooter", "orange", "11111", "golfer", "cookie", "richard",
+  "samantha", "bigdog", "guitar", "jackson", "whatever", "mickey",
+  "chicken", "sparky", "snoopy", "maverick", "phoenix", "camaro",
+  "peanut", "morgan", "welcome1", "falcon", "cowboy", "ferrari",
+  "samsung", "andrea", "smokey", "steelers", "joseph", "mercedes",
+  "dakota", "arsenal", "eagles", "melissa", "boomer", "booboo",
+  "spider", "nascar", "monster", "tigers", "yellow", "xxxxxx",
+  "123123123", "gateway", "marina", "diablo", "bulldog", "qwer1234",
+  "compaq", "purple", "hardcore", "banana", "junior", "hannah",
+  "123654", "porsche", "lakers", "iceman", "money", "cowboys",
+  "987654", "london", "tennis", "999999", "ncc1701", "coffee",
+  "scooby", "0000", "miller", "boston", "q1w2e3r4", "brandon",
+  "yamaha", "chester", "mother", "forever", "johnny", "edward",
+  "333333", "oliver", "redsox", "player", "nikita", "knight",
+  "fender", "barney", "midnight", "please", "brandy", "chicago",
+  "badboy", "slayer", "rangers", "charles", "angel", "flower",
+  "rabbit", "wizard", "jasper", "enter", "rachel",
+  "chris", "steven", "winner", "adidas", "victoria", "natasha",
+  "1q2w3e", "elephant", "pakistan", "qazwsx", "asdfgh", "asdfghjkl",
+  "passw0rd", "p@ssw0rd", "admin123", "root", "toor", "changeme",
+  "default", "guest", "login", "abcdef", "abcd1234", "pass123",
+  "letmein1", "password123", "iloveu", "lovely", "babygirl", "loveme",
+  "sweety", "angel1", "liverpool", "manchester", "barcelona", "juventus",
+]);
+
+// Common English words and names that show up inside passwords. The EFF
+// passphrase list is also used as a dictionary by the scorer.
+export const COMMON_WORDS = Object.freeze([
+  "love", "hate", "baby", "king", "queen", "star", "rock", "blue", "red",
+  "green", "black", "white", "pink", "gold", "cool", "hot", "girl",
+  "boy", "man", "lady", "angel", "devil", "god", "jesus", "allah", "life",
+  "happy", "lucky", "magic", "power", "super", "ninja", "pirate", "tiger",
+  "lion", "bear", "wolf", "eagle", "shark", "horse", "kitty", "puppy",
+  "summer", "winter", "spring", "autumn", "january", "february", "march",
+  "april", "june", "july", "august", "september", "october", "november",
+  "december", "monday", "friday", "sunday", "apple", "banana", "cherry",
+  "lemon", "mango", "pizza", "coffee", "chocolate", "music", "dance",
+  "game", "gamer", "player", "soccer", "cricket", "football", "school",
+  "college", "student", "family", "mother", "father", "sister", "brother",
+  "friend", "secret", "hello", "welcome", "admin", "user", "test", "demo",
+  "login", "pass", "word", "password", "qwerty", "dragon", "monkey",
+  "master", "shadow", "sunshine", "princess", "freedom", "india",
+  "pakistan", "lahore", "karachi", "london", "paris", "america", "china",
+  "google", "facebook", "apple", "microsoft", "samsung", "iphone",
+]);

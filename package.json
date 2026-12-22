@@ -1,0 +1,22 @@
+{
+  "name": "vaultcheck",
+  "version": "1.0.0",
+  "description": "Private, client-side password strength checker, k-anonymity breach check and secure generator.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "abdulrehmanh1678-hub",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abdulrehmanh1678-hub/vaultcheck.git"
+  },
+  "keywords": ["password", "security", "entropy", "haveibeenpwned", "k-anonymity", "passphrase", "diceware"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs"
+  }
+}
