@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="VaultCheck: rate password strength, check breaches privately with k-anonymity, and generate strong passwords. Runs entirely in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <title>VaultCheck · Private password strength and breach checker</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="VaultCheck home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2 4 7v8c0 7.5 5.1 13.6 12 15 6.9-1.4 12-7.5 12-15V7L16 2Z" fill="currentColor" opacity=".18"/>
+          <path d="M16 2 4 7v8c0 7.5 5.1 13.6 12 15 6.9-1.4 12-7.5 12-15V7L16 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m11 16 3.5 3.5L21.5 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>VaultCheck</span>
+      </a>
+      <nav class="header-nav" aria-label="Sections">
+        <a href="#checker">Checker</a>
+        <a href="#generator">Generator</a>
+        <a href="#how">How it works</a>
+        <button type="button" class="icon-button" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1>How strong is your password, really?</h1>
+      <p class="lead">VaultCheck looks for the patterns attackers try first, estimates how long a password would survive, and checks known breaches without your password ever leaving this page.</p>
+      <p class="privacy-pill"><span class="dot" aria-hidden="true"></span> Runs in your browser. Nothing is stored or logged.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="checker" aria-labelledby="checker-title">
+        <h2 id="checker-title">Strength checker</h2>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-row">
+            <input id="password" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type or paste a password" aria-describedby="password-hint">
+            <button type="button" class="ghost-button" id="toggle-visibility" aria-pressed="false" aria-controls="password">Show</button>
+          </div>
+          <p class="hint" id="password-hint">Analysis happens on your device as you type.</p>
+        </div>
+
+        <div class="meter-block">
+          <div class="meter" id="meter" role="meter" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="No password entered" aria-labelledby="score-label">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="score-row">
+            <strong id="score-label" class="score-label" data-score="-1">Waiting for a password</strong>
+            <span id="bits" class="bits"></span>
+          </div>
+        </div>
+
+        <div id="results" class="results" aria-live="polite" hidden>
+          <dl class="stats">
+            <div><dt>Length</dt><dd id="stat-length">0</dd></div>
+            <div><dt>Character pool</dt><dd id="stat-pool">0</dd></div>
+            <div><dt>Naive entropy</dt><dd id="stat-naive">0 bits</dd></div>
+            <div><dt>Realistic entropy</dt><dd id="stat-real">0 bits</dd></div>
+          </dl>
+
+          <ul class="classes" id="classes" aria-label="Character types used">
+            <li data-class="lower">a–z</li>
+            <li data-class="upper">A–Z</li>
+            <li data-class="digit">0–9</li>
+            <li data-class="symbol">!@#</li>
+            <li data-class="space">space</li>
+            <li data-class="unicode">unicode</li>
+          </ul>
+
+          <h3>Estimated time to crack</h3>
+          <table class="crack-table">
+            <thead><tr><th scope="col">Attack</th><th scope="col">Guess rate</th><th scope="col">Average time</th></tr></thead>
+            <tbody id="crack-times"></tbody>
+          </table>
+
+          <h3>What an attacker sees</h3>
+          <ol class="breakdown" id="breakdown"></ol>
+
+          <div class="feedback">
+            <ul id="warnings" class="warnings"></ul>
+            <ul id="suggestions" class="suggestions"></ul>
+          </div>
+        </div>
+
+        <div class="breach">
+          <h3>Breach check</h3>
+          <p class="hint">Checks <a href="https://haveibeenpwned.com/Passwords" rel="noopener noreferrer" target="_blank">Have I Been Pwned</a> using k-anonymity. Only the first 5 characters of the password's SHA-1 hash are sent.</p>
+          <button type="button" class="primary-button" id="breach-button" disabled>Check known breaches</button>
+          <div id="breach-result" class="breach-result" role="status" aria-live="polite"></div>
+          <details class="k-anon">
+            <summary>What exactly gets sent?</summary>
+            <div id="k-anon-detail">
+              <p>Type a password and press the button to see the hash split into the part that is sent and the part that stays here.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="generator" aria-labelledby="generator-title">
+        <h2 id="generator-title">Generator</h2>
+
+        <div class="segmented" role="radiogroup" aria-label="What to generate">
+          <label><input type="radio" name="gen-mode" value="passphrase" checked> Passphrase</label>
+          <label><input type="radio" name="gen-mode" value="password"> Password</label>
+        </div>
+
+        <div class="output" aria-live="polite">
+          <output id="gen-output" class="gen-output" for="gen-length gen-words"></output>
+          <div class="output-actions">
+            <button type="button" class="ghost-button" id="gen-copy">Copy</button>
+            <button type="button" class="ghost-button" id="gen-again">New</button>
+            <button type="button" class="ghost-button" id="gen-test">Test it</button>
+          </div>
+          <p class="gen-bits" id="gen-bits"></p>
+        </div>
+
+        <fieldset class="options" id="passphrase-options">
+          <legend class="sr-only">Passphrase options</legend>
+          <div class="range-field">
+            <label for="gen-words">Words <span id="gen-words-value">5</span></label>
+            <input type="range" id="gen-words" min="3" max="10" value="5">
+          </div>
+          <div class="field compact">
+            <label for="gen-separator">Separator</label>
+            <select id="gen-separator">
+              <option value="-">Hyphen ( - )</option>
+              <option value=" ">Space</option>
+              <option value=".">Dot ( . )</option>
+              <option value="_">Underscore ( _ )</option>
+              <option value="">None</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" id="gen-capitalize"> Capitalise words</label>
+          <label class="check"><input type="checkbox" id="gen-number"> Add a number</label>
+        </fieldset>
+
+        <fieldset class="options" id="password-options" hidden>
+          <legend class="sr-only">Password options</legend>
+          <div class="range-field">
+            <label for="gen-length">Length <span id="gen-length-value">20</span></label>
+            <input type="range" id="gen-length" min="8" max="64" value="20">
+          </div>
+          <label class="check"><input type="checkbox" id="gen-lower" checked> Lower case (a–z)</label>
+          <label class="check"><input type="checkbox" id="gen-upper" checked> Upper case (A–Z)</label>
+          <label class="check"><input type="checkbox" id="gen-digits" checked> Digits (0–9)</label>
+          <label class="check"><input type="checkbox" id="gen-symbols" checked> Symbols (!@#…)</label>
+          <label class="check"><input type="checkbox" id="gen-ambiguous"> Avoid look-alikes (l, 1, O, 0)</label>
+        </fieldset>
+        <p class="hint">Generated with <code>crypto.getRandomValues</code> and unbiased sampling. Passphrase words come from the EFF large wordlist (7,776 words).</p>
+      </section>
+    </div>
+
+    <section class="card how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <div class="how-grid">
+        <article>
+          <h3>Realistic strength, not just a checklist</h3>
+          <p>"P@ssw0rd2024!" ticks every box on a typical form yet falls in seconds. VaultCheck splits a password into the pieces an attacker would guess: common passwords, dictionary words (also reversed or in leet speak), keyboard walks, sequences, repeats and dates. It charges each piece only what it really costs to guess and brute-forces the rest, then picks the cheapest explanation.</p>
+        </article>
+        <article>
+          <h3>Crack time</h3>
+          <p>Entropy in bits becomes a guess count (2<sup>bits</sup>). The table shows the average time, half the search space, at four guess rates: a rate-limited login form, an unprotected login, a stolen database using bcrypt, and a stolen database using a fast hash cracked on GPUs.</p>
+        </article>
+        <article>
+          <h3>Private breach check (k-anonymity)</h3>
+          <p>Your password is hashed with SHA-1 on this device. Only the first 5 hex characters are sent to the Pwned Passwords API, which replies with every breached hash that starts the same way, usually several hundred. The match is done here. Responses are padded so even their size gives nothing away.</p>
+        </article>
+        <article>
+          <h3>Nothing stored, nothing logged</h3>
+          <p>No cookies, no analytics, no local storage. A strict Content Security Policy only allows this site's own scripts and one network destination: the breach API. Close the tab and everything is gone.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>VaultCheck is open source under the MIT License. Breach data from <a href="https://haveibeenpwned.com/" rel="noopener noreferrer" target="_blank">Have I Been Pwned</a>. Passphrase words from the <a href="https://www.eff.org/dice" rel="noopener noreferrer" target="_blank">EFF wordlist</a> (CC BY 3.0 US).</p>
+      <p class="hint">Estimates are a guide, not a guarantee. Use a password manager and turn on two-factor sign-in.</p>
+    </div>
+  </footer>
+  <noscript><p class="noscript">VaultCheck needs JavaScript to analyse passwords on your device.</p></noscript>
+</body>
+</html>
