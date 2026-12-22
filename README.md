@@ -2,6 +2,8 @@
 
 **A private password strength checker, breach checker and secure generator that runs entirely in your browser.**
 
+**[Try it live → abdulrehmanh1678-hub.github.io/vaultcheck](https://abdulrehmanh1678-hub.github.io/vaultcheck/)**
+
 [![CI](https://github.com/abdulrehmanh1678-hub/vaultcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulrehmanh1678-hub/vaultcheck/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Dependencies: none](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
@@ -123,7 +125,9 @@ ES modules don't load from `file://` URLs, so open the app through `npm start` (
 The CI workflow runs the tests on Node 20 and 22 for every push and pull request. To publish the site:
 
 1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Either run the **CI** workflow from the Actions tab with **Deploy to GitHub Pages** ticked, or add a repository variable `DEPLOY_PAGES` = `true` to deploy on every push to `main`.
+2. Push to `main`. After the tests pass, the workflow publishes `dist/` to Pages. You can also run the **CI** workflow from the Actions tab with **Deploy to GitHub Pages** ticked.
+
+To turn automatic deploys off (for example in a fork), add a repository variable `DEPLOY_PAGES` = `false`.
 
 ## Project structure
 

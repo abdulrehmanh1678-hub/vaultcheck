@@ -35,9 +35,9 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    # Runs on pushes to main once Pages is enabled (Settings > Pages > Source: GitHub Actions),
-    # or on demand from the Actions tab.
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy || github.event_name == 'push' && vars.DEPLOY_PAGES == 'true'
+    # Deploys every push to main (Settings > Pages > Source must be "GitHub Actions").
+    # Forks can turn it off with a repository variable DEPLOY_PAGES = false.
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy || github.event_name == 'push' && vars.DEPLOY_PAGES != 'false'
     needs: test
     runs-on: ubuntu-latest
     permissions:
