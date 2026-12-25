@@ -114,7 +114,7 @@ Requires Node.js 20 or later. There is nothing to install.
 git clone https://github.com/abdulrehmanh1678-hub/vaultcheck.git
 cd vaultcheck
 npm start          # http://localhost:5173
-npm test           # 59 unit tests
+npm test           # 60 unit tests
 npm run build      # static site in dist/
 ```
 
@@ -147,7 +147,7 @@ scripts/                Dev server and build script
 
 ## Testing
 
-`npm test` runs 59 tests with Node's built-in runner, covering:
+`npm test` runs 60 tests with Node's built-in runner, covering:
 
 - character classes, pool size and naive entropy
 - every pattern detector, including leet speak, reversed words, keyboard diagonals, repeat units and date validation
